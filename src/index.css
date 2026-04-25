@@ -1,0 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Open+Sans:wght@400;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Oswald", sans-serif;
+  
+  --color-popeyes-orange: #F26722;
+  --color-popeyes-dark: #C0501A;
+  --color-brand-black: #1A1A1A;
+  --color-brand-gold: #FFD700;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-black text-white font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display uppercase tracking-tight;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-popeyes-orange text-white font-bold py-3 px-8 rounded-full transition-all duration-200 hover:bg-popeyes-dark hover:scale-105 active:scale-95 text-center uppercase tracking-wider;
+  }
+  
+  .btn-outline {
+    @apply border-2 border-popeyes-orange text-popeyes-orange font-bold py-3 px-8 rounded-full transition-all duration-200 hover:bg-popeyes-orange hover:text-white hover:scale-105 active:scale-95 text-center uppercase tracking-wider bg-transparent;
+  }
+
+  .glass-card {
+    @apply bg-white/5 border border-white/10 backdrop-blur-md rounded-2xl p-6;
+  }
+}
+
+/* Custom Animations */
+@keyframes spice-float {
+  0% { transform: translateY(0) rotate(0); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+
+.spice-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #F26722;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: spice-float 3s infinite linear;
+}
